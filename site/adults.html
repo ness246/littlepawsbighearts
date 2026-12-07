@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Adult Zone · Little Paws, Big Hearts</title>
+  <meta name="description" content="Animal welfare guide for university students: basic needs, practical actions, how to report cruelty, and our Istanbul Aydın University project.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="adults.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g fill='%23e85d75'><ellipse cx='50' cy='66' rx='22' ry='18'/><ellipse cx='22' cy='42' rx='9' ry='12'/><ellipse cx='40' cy='26' rx='9' ry='12'/><ellipse cx='60' cy='26' rx='9' ry='12'/><ellipse cx='78' cy='42' rx='9' ry='12'/></g></svg>">
+</head>
+<body class="adult">
+<script src="js/splash.js"></script>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <svg class="brand-paw" viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><ellipse cx="50" cy="66" rx="22" ry="18"/><ellipse cx="22" cy="42" rx="9" ry="12"/><ellipse cx="40" cy="26" rx="9" ry="12"/><ellipse cx="60" cy="26" rx="9" ry="12"/><ellipse cx="78" cy="42" rx="9" ry="12"/></g></svg>
+    <span data-t="brand">Little Paws, Big Hearts</span>
+  </a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#day" data-t="navDay">24 hours</a>
+    <a href="#welfare" data-t="navWelfare">Welfare</a>
+    <a href="#tips" data-t="navTips">Tips</a>
+    <a href="#cathouse" data-t="navCathouse">Cat house</a>
+    <a href="#birdhouse" data-t="navBirdhouse">Bird house</a>
+    <a href="#passport" data-t="navPassport">Passport</a>
+    <a href="#report" data-t="navReport">Report</a>
+    <a href="#project" data-t="navProject">Our project</a>
+    <a class="zone-link" href="kids.html" data-t="navKids">Kids Zone</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="tr" aria-pressed="false">TR</button>
+  </div>
+</header>
+
+<main>
+  <section class="a-hero">
+    <div class="a-hero-text">
+      <p class="a-kicker" data-t="heroKicker">Adult Zone · Animal welfare</p>
+      <h1 data-t="heroTitle">Loving animals is the start. Caring for them is the work.</h1>
+      <p class="a-lead" data-t="heroLead"></p>
+      <div class="a-actions">
+        <a class="a-btn" href="#day" data-t="heroBtn1">Follow Pamuk's day</a>
+        <a class="a-btn ghost" href="#project" data-t="heroBtn2">Our project</a>
+      </div>
+    </div>
+    <figure class="a-hero-art">
+      <img src="img/protect-bg.webp" alt="" width="1586" height="992">
+      <img class="fg" src="img/protect-fg.webp" alt="Kiko the fox, with a bandage on his ear, hugged by Bonbon the poodle" width="1586" height="992">
+    </figure>
+  </section>
+
+  <!-- BİR SOKAK KEDİSİNİN 24 SAATİ -->
+  <section id="day" class="day">
+    <div class="day-intro">
+      <p class="a-kicker" data-t="dayKicker">A story in five hours</p>
+      <h2 data-t="dayTitle">24 hours of a street cat</h2>
+      <p class="a-lead" data-t="dayLead"></p>
+    </div>
+    <div class="day-wrap">
+      <div class="day-stage" id="dayStage" aria-hidden="true">
+        <div class="day-sky"></div>
+        <div class="day-sun"></div>
+        <div class="day-moon"></div>
+        <div class="day-stars"></div>
+        <div class="day-rain"></div>
+        <div class="day-ground"></div>
+        <div class="day-props" id="dayProps"></div>
+        <div class="day-cat" id="dayCat"></div>
+        <div class="day-clock"><span id="dayClock">06:30</span></div>
+      </div>
+      <ol class="day-steps" id="daySteps"></ol>
+    </div>
+  </section>
+
+  <section id="welfare" class="a-section">
+    <div class="a-head">
+      <p class="a-kicker" data-t="welfareKicker">The basics</p>
+      <h2 data-t="welfareTitle">What animal welfare means</h2>
+      <p class="a-lead" data-t="welfareLead"></p>
+    </div>
+    <ul class="freedoms" id="freedoms"></ul>
+    <p class="a-source" data-t="freedomsSource"></p>
+  </section>
+
+  <section id="act" class="a-section paper">
+    <div class="a-head">
+      <p class="a-kicker" data-t="problemsKicker">On the street</p>
+      <h2 data-t="problemsTitle">What stray animals face, and how you can help</h2>
+    </div>
+    <div class="problems" id="problems"></div>
+
+  </section>
+
+  <!-- TÜYO KARTLARI -->
+  <section id="tips" class="a-section">
+    <div class="a-head">
+      <p class="a-kicker" data-t="tipsKicker">Problem → solution</p>
+      <h2 data-t="tipsTitle">Care tip cards</h2>
+      <p class="a-lead" data-t="tipsLead"></p>
+    </div>
+    <div class="tfilters" id="tipFilters" role="group" aria-label="Filter"></div>
+    <ul class="tcards" id="tipCards"></ul>
+  </section>
+
+  <!-- KEDİ EVİ REHBERİ -->
+  <section id="cathouse" class="a-section">
+    <div class="a-head">
+      <p class="a-kicker" data-t="chKicker">Build one this winter</p>
+      <h2 data-t="chTitle">How to build a cat house</h2>
+      <p class="a-lead" data-t="chLead"></p>
+    </div>
+    <div class="ch-picker">
+      <div class="ch-choices">
+        <h3 data-t="chBoxQ">1. Choose the box</h3>
+        <div class="ch-options" id="chBoxes" role="radiogroup"></div>
+        <h3 data-t="chBedQ">2. Choose what goes inside</h3>
+        <div class="ch-options" id="chBeds" role="radiogroup"></div>
+      </div>
+      <div class="ch-result" id="chResult" aria-live="polite"></div>
+    </div>
+    <h3 class="a-subhead" data-t="chStepsTitle">Step by step</h3>
+    <ol class="ch-steps" id="chSteps"></ol>
+    <div class="ch-bottom single">
+      <div class="ch-list">
+        <h3 data-t="chListTitle">Shopping list</h3>
+        <ul id="chList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- KUŞ EVİ REHBERİ -->
+  <section id="birdhouse" class="a-section">
+    <div class="a-head">
+      <p class="a-kicker" data-t="bhKicker">Hang it before spring</p>
+      <h2 data-t="bhTitle">How to build a bird house</h2>
+      <p class="a-lead" data-t="bhLead"></p>
+    </div>
+    <div class="ch-picker">
+      <div class="ch-choices">
+        <h3 data-t="bhMatQ">1. Choose the material</h3>
+        <div class="ch-options" id="bhMats" role="radiogroup"></div>
+        <h3 data-t="bhHoleQ">2. Choose the entrance hole</h3>
+        <div class="ch-options" id="bhHoles" role="radiogroup"></div>
+      </div>
+      <div class="ch-result" id="bhResult" aria-live="polite"></div>
+    </div>
+    <h3 class="a-subhead" data-t="bhStepsTitle">Step by step</h3>
+    <ol class="ch-steps" id="bhSteps"></ol>
+    <div class="ch-bottom single">
+      <div class="ch-list bh-list">
+        <h3 data-t="bhListTitle">Shopping list</h3>
+        <ul id="bhList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PATİ PASAPORTU -->
+  <section id="passport" class="a-section paper">
+    <div class="pp-grid">
+      <div class="pp-intro">
+        <p class="a-kicker" data-t="ppKicker">Paw Passport</p>
+        <h2 data-t="ppTitle">Collect a stamp for every real action</h2>
+        <p class="a-lead" data-t="ppLead"></p>
+        <ul class="pp-actions" id="ppActions"></ul>
+        <label class="pp-name"><span data-t="ppNameLabel">Your name on the passport</span>
+          <input id="ppName" type="text" maxlength="28" autocomplete="name">
+        </label>
+        <button type="button" class="a-btn" id="ppDownload" data-t="ppDownload">Download my badge</button>
+        <p class="pp-note" data-t="ppNote"></p>
+      </div>
+      <div class="pp-book" id="ppBook"></div>
+    </div>
+  </section>
+
+  <section id="report" class="a-section night">
+    <div class="a-head">
+      <p class="a-kicker" data-t="reportKicker">Speak up</p>
+      <h2 data-t="reportTitle">Recognize and report cruelty</h2>
+    </div>
+    <div class="report-grid">
+      <div>
+        <h3 data-t="signsTitle">Warning signs</h3>
+        <ul class="signs" id="signs"></ul>
+      </div>
+      <div>
+        <h3 data-t="stepsTitle">How to report</h3>
+        <ol class="steps" id="steps"></ol>
+        <div class="numbers">
+          <a class="num" href="tel:112"><small data-t="emergency">Emergency</small><b>112</b></a>
+          <a class="num" href="tel:153"><small data-t="beyazMasa">İBB Beyaz Masa (Istanbul)</small><b>153</b></a>
+        </div>
+      </div>
+    </div>
+    <div class="law">
+      <b data-t="lawTitle">It is a crime</b>
+      <p data-t="lawText"></p>
+    </div>
+  </section>
+
+  <section id="project" class="a-section">
+    <div class="a-head">
+      <p class="a-kicker" data-t="projectKicker">Istanbul Aydın University</p>
+      <h2 data-t="projectTitle">Our project</h2>
+      <p class="a-lead" data-t="projectLead"></p>
+    </div>
+    <div class="topic">
+      <h3 data-t="topicTitle">Our topic</h3>
+      <p data-t="topic"></p>
+    </div>
+    <h3 class="a-subhead" data-t="goalsTitle">Our goals</h3>
+    <ul class="activities" id="goals"></ul>
+    <div class="team">
+      <h3 data-t="teamTitle">Project team</h3>
+      <ul class="team-list">
+        <li>Ayşe Tuğçe Ayan</li>
+        <li>Hümeyra Kahraman</li>
+        <li>Elif Ece Coşkun</li>
+      </ul>
+    </div>
+    <div class="credits">
+      <div>
+        <h3 data-t="partnersTitle">Contributors</h3>
+        <ul id="partners"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="a-section">
+    <a class="kids-card" href="kids.html">
+      <span class="kids-art">
+        <img src="img/hello-bg.webp" alt="" width="1586" height="992">
+        <img class="fg" src="img/hello-fg.webp" alt="" width="1586" height="992">
+      </span>
+      <span class="kids-text">
+        <b data-t="kidsTitle">Teaching kindness early</b>
+        <span data-t="kidsText"></span>
+        <span class="a-btn" data-t="kidsBtn">Open the Kids Zone</span>
+      </span>
+    </a>
+  </section>
+</main>
+
+<footer class="footer">
+  <p data-t="credit">A project by Istanbul Aydın University, English Language Teaching Department.</p>
+</footer>
+
+<script src="js/rigs.js"></script>
+<script src="js/rig.js"></script>
+<script src="js/adults.js"></script>
+<script src="js/adults-day.js"></script>
+<script src="js/adults-cathouse.js"></script>
+<script src="js/adults-birdhouse.js"></script>
+<script src="js/adults-passport.js"></script>
+<script src="js/adults-tips.js"></script>
+</body>
+</html>

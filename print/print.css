@@ -1,0 +1,136 @@
+/* Baskı materyalleri: web sitesiyle aynı renkler ve yazı tipleri. Ölçüler milimetre. */
+:root {
+  --plum: #2d2440;
+  --plum-2: #3b3056;
+  --cream: #fff8ef;
+  --paper: #fffdf8;
+  --ink: #2d2433;
+  --muted: #5f5468;
+  --rose: #e85d75;
+  --rose-soft: #fde3e8;
+  --honey: #f2c14e;
+  --mint: #c2f5cb;
+  --sky: #dfe6ff;
+  --rule: #e6dacb;
+  --brand: "Baloo 2", "Arial Rounded MT Bold", sans-serif;
+  --display: "Bricolage Grotesque", "Avenir Next", sans-serif;
+  --body: "Nunito", "Avenir Next", sans-serif;
+  --hand: "Caveat", cursive;
+  --paws: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><g fill='%23fff3e2'><g transform='translate(14 18) rotate(-18 20 20) scale(.4)'><ellipse cx='50' cy='66' rx='22' ry='18'/><ellipse cx='22' cy='42' rx='9' ry='12'/><ellipse cx='40' cy='26' rx='9' ry='12'/><ellipse cx='60' cy='26' rx='9' ry='12'/><ellipse cx='78' cy='42' rx='9' ry='12'/></g><g transform='translate(92 92) rotate(22 20 20) scale(.4)'><ellipse cx='50' cy='66' rx='22' ry='18'/><ellipse cx='22' cy='42' rx='9' ry='12'/><ellipse cx='40' cy='26' rx='9' ry='12'/><ellipse cx='60' cy='26' rx='9' ry='12'/><ellipse cx='78' cy='42' rx='9' ry='12'/></g></g></svg>");
+}
+@page { size: 297mm 420mm; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: var(--body); color: var(--ink); }
+.poster { position: relative; width: 297mm; height: 420mm; overflow: hidden; background: var(--cream); display: flex; flex-direction: column; }
+
+/* Üst bant */
+.p-head { position: relative; flex: none; background: var(--plum); color: var(--cream); padding: 16mm 20mm 0; overflow: hidden; }
+.p-head::before { content: ""; position: absolute; inset: 0; background-image: var(--paws); background-size: 34mm 34mm; opacity: .1; }
+.p-head > * { position: relative; }
+.brandline { display: flex; align-items: center; gap: 3mm; font-family: var(--brand); font-weight: 800; font-size: 6.4mm; letter-spacing: .2mm; }
+.brandline svg { width: 8mm; height: 8mm; color: var(--rose); }
+.brandline small { margin-left: auto; font-family: var(--body); font-weight: 700; font-size: 4mm; opacity: .75; }
+.kicker { margin: 9mm 0 0; font-family: var(--hand); font-size: 10mm; color: var(--honey); line-height: 1; }
+.p-head h1 { margin: 2mm 0 0; font-family: var(--display); font-weight: 800; font-size: 19.5mm; line-height: 1.1; letter-spacing: -.5mm; text-wrap: balance; }
+.lead { margin: 5mm 0 0; max-width: 230mm; font-size: 5.4mm; line-height: 1.4; font-weight: 600; opacity: .85; }
+
+/* Karakter sırası: bandın altına taşar */
+.friends { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 3mm; height: 47mm; margin-top: 2mm; }
+.friends img { height: 100%; width: auto; filter: drop-shadow(0 2mm 0 rgba(0,0,0,.18)); }
+.friends img.small { height: 70%; }
+.ground { height: 8mm; background: var(--cream); border-radius: 50% 50% 0 0 / 100% 100% 0 0; margin: -7mm -20mm 0; position: relative; }
+
+.p-body { flex: 1; min-height: 0; padding: 3mm 20mm 7mm; display: flex; flex-direction: column; gap: 6.5mm; }
+.p-body h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 11mm; letter-spacing: -.3mm; }
+.p-body h2 span { color: var(--rose); }
+
+/* Eylem kartları */
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.act { display: flex; gap: 5mm; align-items: flex-start; background: #fff; border-radius: 6mm; padding: 5.2mm 6mm; border: .4mm solid var(--rule); }
+.act .ic { flex: none; width: 15mm; height: 15mm; border-radius: 50%; display: grid; place-items: center; background: var(--c, var(--rose-soft)); }
+.act .ic svg { width: 10mm; height: 10mm; fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.act h3 { margin: 0 0 1.5mm; font-family: var(--display); font-weight: 800; font-size: 6.6mm; line-height: 1.18; }
+.act p { margin: 0; font-size: 4.3mm; line-height: 1.42; color: var(--muted); font-weight: 600; }
+
+/* Asla verme şeridi */
+.never { display: flex; align-items: center; gap: 3mm; flex-wrap: wrap; background: var(--rose-soft); border-radius: 6mm; padding: 4mm 5mm; }
+.never b { font-family: var(--display); font-size: 6mm; color: #b8344e; margin-right: 2mm; }
+.chip { padding: 1.3mm 3.4mm; border-radius: 99mm; background: #fff; font-weight: 800; font-size: 4mm; position: relative; }
+.chip::before { content: "✕ "; color: var(--rose); }
+
+/* Numaralar */
+.numbers { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 4mm; }
+.num { background: var(--plum); color: var(--cream); border-radius: 6mm; padding: 3.5mm 5.5mm; display: grid; gap: .5mm; }
+.num small { font-size: 3.8mm; font-weight: 700; opacity: .8; }
+.num b { font-family: var(--display); font-weight: 800; font-size: 12mm; line-height: 1; letter-spacing: -.3mm; }
+.num.text b { font-size: 5.8mm; line-height: 1.15; }
+
+/* Alt bilgi */
+.p-foot { flex: none; margin-top: auto; display: flex; gap: 7mm; align-items: center; background: var(--paper); border-top: .4mm solid var(--rule); padding: 6mm 20mm 8mm; }
+.qr { flex: none; width: 38mm; height: 38mm; padding: 2.5mm; background: #fff; border-radius: 4mm; border: .5mm solid var(--ink); }
+.qr img { width: 100%; height: 100%; display: block; }
+.foot-text { flex: 1; display: grid; gap: 1.5mm; }
+.foot-text b { font-family: var(--display); font-weight: 800; font-size: 7mm; line-height: 1.22; }
+.foot-text .url { font-weight: 800; font-size: 4.6mm; color: var(--rose); }
+.foot-text .credit { font-size: 3.4mm; color: var(--muted); line-height: 1.45; font-weight: 600; }
+
+/* Koyu afiş */
+.poster.dark { background: var(--plum); color: var(--cream); }
+.poster.dark::before { content: ""; position: absolute; inset: 0; background-image: var(--paws); background-size: 34mm 34mm; opacity: .07; }
+.poster.dark > * { position: relative; }
+
+/* İllüstrasyon çerçevesi (sahne arka planı + karakter katmanı) */
+.frame { position: relative; aspect-ratio: 16 / 10; border-radius: 8mm; overflow: hidden; box-shadow: 0 4mm 0 rgba(0,0,0,.15); }
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.frame.crop img { object-position: 85% 70%; }
+
+/* İki sütun */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+.two h3 { margin: 0 0 4mm; font-family: var(--display); font-weight: 800; font-size: 7.5mm; color: var(--honey); }
+.signs, .steps-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 3.5mm; }
+.signs li, .steps-list li { position: relative; padding-left: 10mm; font-size: 4.6mm; line-height: 1.4; font-weight: 600; }
+.signs li::before { content: ""; position: absolute; left: 1mm; top: 1.6mm; width: 4mm; height: 4mm; border-radius: 50%; background: var(--rose); }
+.steps-list { counter-reset: s; }
+.steps-list li { counter-increment: s; }
+.steps-list li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 7mm; height: 7mm; border-radius: 50%; background: var(--cream); color: var(--plum); font-family: var(--display); font-weight: 800; font-size: 4.2mm; display: grid; place-items: center; }
+.big-numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.big-num { border-radius: 7mm; padding: 4mm 7mm; background: var(--plum-2); border: .4mm solid rgba(255,255,255,.15); display: grid; gap: 1mm; }
+.big-num small { font-size: 4.2mm; font-weight: 700; opacity: .8; }
+.big-num b { font-family: var(--display); font-weight: 800; font-size: 18mm; line-height: .9; letter-spacing: -.5mm; color: var(--cream); }
+.law { display: flex; gap: 5mm; align-items: center; background: var(--rose); color: #fff; border-radius: 7mm; padding: 5.5mm 7mm; }
+.law b { flex: none; font-family: var(--display); font-weight: 800; font-size: 8mm; line-height: 1.2; }
+.law p { margin: 0; font-size: 4.6mm; line-height: 1.4; font-weight: 700; }
+.dark .p-body h2 { color: var(--cream); }
+
+/* Kedi evi afişi */
+.p-head.winter { background: #5b6bc4; }
+.steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4.5mm; counter-reset: k; }
+.kstep { counter-increment: k; position: relative; background: #fff; border: .4mm solid var(--rule); border-radius: 6mm; padding: 7mm 5mm 5mm; }
+.kstep::before { content: counter(k); position: absolute; top: -4mm; left: 5mm; width: 9mm; height: 9mm; border-radius: 50%; background: var(--rose); color: #fff; font-family: var(--display); font-weight: 800; font-size: 5mm; display: grid; place-items: center; }
+.kstep svg { position: absolute; top: 4mm; right: 4.5mm; width: 9mm; height: 9mm; fill: none; stroke: var(--rose); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.kstep h3 { margin: 0 11mm 2mm 0; font-family: var(--display); font-weight: 800; font-size: 6mm; line-height: 1.18; }
+.kstep p { margin: 0; font-size: 4mm; line-height: 1.4; color: var(--muted); font-weight: 600; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.cmp { border-radius: 6mm; padding: 5mm 6mm; display: flex; gap: 4mm; align-items: center; }
+.cmp.yes { background: var(--mint); }
+.cmp.no { background: var(--rose-soft); }
+.cmp i { flex: none; width: 12mm; height: 12mm; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 7mm; color: #fff; }
+.cmp.yes i { background: #2e8a57; }
+.cmp.no i { background: var(--rose); }
+.cmp b { display: block; font-family: var(--display); font-weight: 800; font-size: 6.5mm; }
+.cmp span { font-size: 4.2mm; line-height: 1.35; font-weight: 600; color: var(--muted); }
+.mats { display: grid; grid-template-columns: 1.15fr .85fr; gap: 5mm; align-items: stretch; }
+.mats .list { background: #fff; border: .4mm solid var(--rule); border-radius: 6mm; padding: 5mm 6mm; }
+.mats .list h3 { margin: 0 0 3mm; font-family: var(--display); font-weight: 800; font-size: 6.4mm; }
+.mats ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 2mm; }
+.mats li { display: flex; gap: 3mm; align-items: flex-start; font-size: 4.2mm; line-height: 1.35; font-weight: 600; }
+.mats li::before { content: ""; flex: none; width: 4.2mm; height: 4.2mm; margin-top: .4mm; border: .5mm solid var(--plum); border-radius: 1.2mm; }
+.mats .tipbox { background: var(--honey); border-radius: 6mm; padding: 6mm; display: grid; align-content: center; gap: 2mm; }
+.mats .tipbox b { font-family: var(--hand); font-size: 9mm; line-height: 1.2; }
+.mats .tipbox p { margin: 0; font-size: 4.6mm; line-height: 1.4; font-weight: 700; }
+
+/* Vektör PDF modu (tools/build_print.js): CSS deseni yerine gerçek vektör patiler kullanılır,
+   bulanık gölge ve filtreler (PDF'e resim olarak gömülür) yerine düz gölgeler */
+.vec .p-head::before, .vec .poster.dark::before { display: none; }
+.vec .friends img { filter: none; }

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Little Paws, Big Hearts</title>
+  <meta name="description" content="A bilingual animated picture book and games that help children love, care for and protect animals.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g fill='%23e85d75'><ellipse cx='50' cy='66' rx='22' ry='18'/><ellipse cx='22' cy='42' rx='9' ry='12'/><ellipse cx='40' cy='26' rx='9' ry='12'/><ellipse cx='60' cy='26' rx='9' ry='12'/><ellipse cx='78' cy='42' rx='9' ry='12'/></g></svg>">
+</head>
+<body>
+<script src="js/splash.js"></script>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <svg class="brand-paw" viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><ellipse cx="50" cy="66" rx="22" ry="18"/><ellipse cx="22" cy="42" rx="9" ry="12"/><ellipse cx="40" cy="26" rx="9" ry="12"/><ellipse cx="60" cy="26" rx="9" ry="12"/><ellipse cx="78" cy="42" rx="9" ry="12"/></g></svg>
+    <span data-i18n="brand">Little Paws, Big Hearts</span>
+  </a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#book" data-i18n="navBook">Book</a>
+    <a href="#games" data-i18n="navGames">Games</a>
+    <a href="#words-section" data-i18n="navWords">Word Box</a>
+    <a class="zone-link" href="adults.html" data-i18n="navAdults">Adult Zone</a>
+  </nav>
+  <div class="audio-btns">
+    <button type="button" class="icon-btn" id="soundBtn" data-i18n-aria="sound" aria-label="Sound" aria-pressed="true"><span class="on">🔊</span><span class="off">🔇</span></button>
+    <button type="button" class="icon-btn" id="musicBtn" data-i18n-aria="music" aria-label="Music" aria-pressed="true"><span class="on">🎵</span><span class="off strike">🎵</span></button>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="tr" aria-pressed="false">TR</button>
+  </div>
+</header>
+
+<main>
+  <!-- KİTAP -->
+  <section id="book" class="book-stage">
+    <div class="stage">
+      <button class="turn turn-prev" type="button" data-i18n-aria="prev" aria-label="Previous page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg>
+      </button>
+      <div class="book" id="book3d" data-state="front">
+        <div class="book-shift">
+          <div class="pages" id="pages"></div>
+          <div class="under-shade" id="underShade" hidden></div>
+          <div class="leaf right" id="leaf" hidden>
+            <div class="face front"><div class="face-content"></div><div class="shade"></div></div>
+            <div class="face back"><div class="face-content"></div><div class="shade"></div></div>
+          </div>
+          <div class="spine" aria-hidden="true"></div>
+        </div>
+      </div>
+      <button class="turn turn-next" type="button" data-i18n-aria="next" aria-label="Next page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19"/></svg>
+      </button>
+    </div>
+    <div class="caption" id="caption" aria-live="polite"></div>
+    <div class="book-controls">
+      <div class="dots" id="dots" role="tablist"></div>
+    </div>
+  </section>
+
+  <!-- OYUNLAR -->
+  <section id="games" class="section games">
+    <div class="section-head">
+      <p class="kicker" data-i18n="gamesKicker">Let's play!</p>
+      <h2 data-i18n="gamesTitle">Paw Friend Games</h2>
+    </div>
+    <div id="gameRoot"></div>
+  </section>
+
+  <!-- KELİME KUTUSU -->
+  <section id="words-section" class="section words-section">
+    <div class="wordbox">
+      <p class="kicker" data-i18n="wordsKicker">For little learners</p>
+      <h3 data-i18n="wordsTitle">Word Box</h3>
+      <p data-i18n="wordsLead">English words from the book.</p>
+      <div class="words" id="words"></div>
+    </div>
+    <a class="zone-banner" href="adults.html">
+      <span>
+        <b data-i18n="adultBannerTitle">Are you a grown-up?</b>
+        <span data-i18n="adultBannerText">Practical tips, how to report cruelty, and our campus project are in the Adult Zone.</span>
+      </span>
+      <span class="zone-banner-go" aria-hidden="true">→</span>
+    </a>
+  </section>
+</main>
+
+<footer class="footer">
+  <p data-i18n="credit">A project by Istanbul Aydın University, English Language Teaching Department.</p>
+</footer>
+
+<script src="js/audio.js"></script>
+<script src="js/rigs.js"></script>
+<script src="js/rig.js"></script>
+<script src="js/content.js"></script>
+<script src="js/book.js"></script>
+<script src="js/games.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

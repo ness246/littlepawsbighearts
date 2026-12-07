@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Little Paws, Big Hearts</title>
+  <meta name="description" content="An animal welfare project by Istanbul Aydın University English Language Teaching students: a Kids Zone with an animated picture book and games, and an Adult Zone guide.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Nunito:wght@600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g fill='%23e85d75'><ellipse cx='50' cy='66' rx='22' ry='18'/><ellipse cx='22' cy='42' rx='9' ry='12'/><ellipse cx='40' cy='26' rx='9' ry='12'/><ellipse cx='60' cy='26' rx='9' ry='12'/><ellipse cx='78' cy='42' rx='9' ry='12'/></g></svg>">
+  <style>
+    .gate { min-height: 100vh; display: flex; flex-direction: column; background: var(--stage); color: var(--cream); position: relative; overflow: hidden; }
+    .gate::before { content: ""; position: absolute; inset: 0; background: var(--grain); opacity: .3; pointer-events: none; }
+    .gate-top { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px clamp(16px, 4vw, 40px); }
+    .gate-head { position: relative; text-align: center; padding: clamp(10px, 3vw, 30px) 16px clamp(24px, 4vw, 40px); }
+    .gate-head .hand { margin: 0; font-family: var(--font-hand); font-size: clamp(1.3rem, 3vw, 1.8rem); color: var(--accent-2); }
+    .gate-head h1 { margin: .1em 0 .2em; font-family: var(--font-display); font-weight: 800; font-size: clamp(2.4rem, 7vw, 4.6rem); line-height: .95; text-wrap: balance; }
+    .gate-head p { margin: 0 auto; max-width: 52ch; font-weight: 700; opacity: .8; line-height: 1.5; }
+    .doors { position: relative; flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2.5vw, 28px); width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px) 36px; align-items: start; }
+    .door { display: grid; border-radius: 28px; overflow: hidden; text-decoration: none; color: var(--ink); background: var(--door); box-shadow: 0 24px 50px rgba(0,0,0,.4); transition: transform .2s; }
+    .door:hover { transform: translateY(-6px) rotate(-.6deg); }
+    .door:focus-visible { outline: 4px solid var(--accent-2); outline-offset: 4px; }
+    .door-art { position: relative; aspect-ratio: 16 / 10; max-width: 100%; }
+    .door-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .door-text { display: grid; gap: .45rem; padding: 22px 24px 26px; }
+    .door-text small { font-weight: 800; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--door-accent); }
+    .door-text b { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.05; }
+    .door-kids b { font-family: var(--font-display); }
+    .door-adults b { font-family: "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -.02em; }
+    .door-text b i { font-style: normal; flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--ink); color: var(--cream); display: grid; place-items: center; font-size: 1.2rem; }
+    .door-text span { line-height: 1.5; font-weight: 700; color: #4d4256; }
+    .door-kids { --door: #fcc7d1; --door-accent: #c2405c; }
+    .door-adults { --door: #fff8ef; --door-accent: #c2405c; }
+    .gate .footer { position: relative; background: transparent; padding-top: 0; opacity: .8; display: grid; gap: 6px; }
+    .gate-team { font-weight: 600 !important; font-size: .9rem; opacity: .85; text-wrap: balance; }
+    /* Canlı sahne */
+    .parade { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: clamp(4px, 1.5vw, 18px); height: clamp(110px, 16vw, 190px); margin: 46px auto 26px; width: min(720px, 92%); }
+    .parade::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.07); z-index: -1; }
+    .parade-slot { position: relative; height: 100%; border: 0; padding: 0; background: none; cursor: pointer; display: flex; align-items: flex-end; }
+    .parade-slot.is-pip { height: 70%; }
+    .parade-slot .rig { height: 100%; width: auto; filter: drop-shadow(0 4px 0 rgba(0,0,0,.25)); }
+    .parade-bubble { position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -6px); white-space: nowrap; background: #fff; color: var(--ink); border: 3px solid var(--ink); border-radius: 14px; padding: .3em .7em; font-family: var(--font-display); font-weight: 800; font-size: clamp(12px, 1.6vw, 16px); animation: paradeIn .35s cubic-bezier(.3,1.6,.5,1); z-index: 2; }
+    .parade-heart { position: absolute; bottom: 70%; width: 18px; animation: paradeHeart 1.4s ease-out forwards; opacity: 0; }
+    .parade-heart svg { display: block; width: 100%; height: auto; }
+    @keyframes paradeIn { from { transform: translate(-50%, 10px) scale(.5); opacity: 0; } }
+    @keyframes paradeHeart { 15% { opacity: 1; } to { transform: translateY(-70px) scale(1.2); opacity: 0; } }
+    @media (max-width: 760px) { .doors { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+<script src="js/splash.js"></script>
+<div class="gate">
+  <div class="gate-top">
+    <span class="brand">
+      <svg class="brand-paw" viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><ellipse cx="50" cy="66" rx="22" ry="18"/><ellipse cx="22" cy="42" rx="9" ry="12"/><ellipse cx="40" cy="26" rx="9" ry="12"/><ellipse cx="60" cy="26" rx="9" ry="12"/><ellipse cx="78" cy="42" rx="9" ry="12"/></g></svg>
+      <span>IAÜ · ELT</span>
+    </span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="tr" aria-pressed="false">TR</button>
+    </div>
+  </div>
+
+  <header class="gate-head">
+    <p class="hand" data-t="kicker">An animal welfare project</p>
+    <h1 data-t="title">Little Paws, Big Hearts</h1>
+    <p data-t="lead">Choose your zone.</p>
+  </header>
+
+  <div class="parade" id="parade" aria-label="Bonbon, Kiko, Pamuk, Pip"></div>
+
+  <main class="doors">
+    <a class="door door-kids" href="kids.html">
+      <span class="door-art">
+        <img src="img/hello-bg.webp" alt="" width="1586" height="992">
+        <img src="img/hello-fg.webp" alt="Bonbon, Kiko, Pamuk and Pip waving" width="1586" height="992">
+      </span>
+      <span class="door-text">
+        <small data-t="kidsLabel">Ages 4–10</small>
+        <b><span data-t="kidsTitle">Kids Zone</span><i aria-hidden="true">→</i></b>
+        <span data-t="kidsText">An animated picture book and four games about loving and protecting animals.</span>
+      </span>
+    </a>
+    <a class="door door-adults" href="adults.html">
+      <span class="door-art">
+        <img src="img/protect-bg.webp" alt="" width="1586" height="992">
+        <img src="img/protect-fg.webp" alt="Kiko the fox and Bonbon the poodle hugging" width="1586" height="992">
+      </span>
+      <span class="door-text">
+        <small data-t="adultsLabel">Students and adults</small>
+        <b><span data-t="adultsTitle">Adult Zone</span><i aria-hidden="true">→</i></b>
+        <span data-t="adultsText">Animal welfare basics, what you can do this week, how to report cruelty, and our campus project.</span>
+      </span>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <p data-t="credit">A project by Istanbul Aydın University, English Language Teaching Department.</p>
+    <p class="gate-team">Ayşe Tuğçe Ayan · Hümeyra Kahraman · Elif Ece Coşkun</p>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    const C = {
+      kicker: { en: "An animal welfare project", tr: "Bir hayvan refahı projesi" },
+      title: { en: "Little Paws, Big Hearts", tr: "Küçük Patiler, Kocaman Kalpler" },
+      lead: { en: "Choose your zone. Everything is in English and Turkish.", tr: "Alanını seç. Her şey İngilizce ve Türkçe." },
+      kidsLabel: { en: "Ages 4–10", tr: "4–10 yaş" },
+      kidsTitle: { en: "Kids Zone", tr: "Çocuk Alanı" },
+      kidsText: { en: "An animated picture book and four games about loving and protecting animals.", tr: "Hayvanları sevmek ve korumak üzerine animasyonlu bir resimli kitap ve dört oyun." },
+      adultsLabel: { en: "Students and adults", tr: "Öğrenciler ve yetişkinler" },
+      adultsTitle: { en: "Adult Zone", tr: "Yetişkin Alanı" },
+      adultsText: { en: "Animal welfare basics, what you can do this week, how to report cruelty, and our campus project.", tr: "Hayvan refahının temelleri, bu hafta yapabileceklerin, şiddeti nasıl bildireceğin ve kampüs projemiz." },
+      credit: { en: "A project by Istanbul Aydın University, English Language Teaching Department.", tr: "İstanbul Aydın Üniversitesi İngilizce Öğretmenliği Bölümü tarafından hazırlanmıştır." }
+    };
+    let lang = "en";
+    try { lang = localStorage.getItem("lpbh-lang") || "en"; } catch (e) {}
+    function render() {
+      document.documentElement.lang = lang;
+      document.title = C.title[lang];
+      document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = C[el.dataset.t][lang]; });
+      document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+    }
+    document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => {
+      lang = b.dataset.lang;
+      try { localStorage.setItem("lpbh-lang", lang); } catch (e) {}
+      render();
+    }));
+    render();
+  })();
+</script>
+<script src="js/rigs.js"></script>
+<script src="js/rig.js"></script>
+<script src="js/parade.js"></script>
+</body>
+</html>

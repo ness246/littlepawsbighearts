@@ -1,0 +1,82 @@
+[
+  {
+    "scene": "hello",
+    "size": [
+      1586,
+      992
+    ],
+    "transparent_foreground": true
+  },
+  {
+    "scene": "notice",
+    "size": [
+      1586,
+      992
+    ],
+    "transparent_foreground": true
+  },
+  {
+    "scene": "share",
+    "size": [
+      1586,
+      992
+    ],
+    "transparent_foreground": true
+  },
+  {
+    "scene": "warm",
+    "size": [
+      1586,
+      992
+    ],
+    "transparent_foreground": true
+  },
+  {
+    "scene": "gentle",
+    "size": [
+      1586,
+      992
+    ],
+    "transparent_foreground": true
+  },
+  {
+    "scene": "respect",
+    "size": [
+      1586,
+      992
+    ],
+    "transparent_foreground": true
+  },
+  {
+    "scene": "protect",
+    "size": [
+      1586,
+      992
+    ],
+    "transparent_foreground": true
+  },
+  {
+    "scene": "adopt",
+    "size": [
+      1586,
+      992
+    ],
+    "transparent_foreground": true
+  },
+  {
+    "scene": "care",
+    "size": [
+      1586,
+      992
+    ],
+    "transparent_foreground": true
+  },
+  {
+    "scene": "promise",
+    "size": [
+      1586,
+      992
+    ],
+    "transparent_foreground": true
+  }
+]

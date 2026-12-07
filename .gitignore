@@ -1,0 +1,15 @@
+# Referans videoları (büyük, repoya gerekmez)
+*.webM
+*.webm
+# Ham PNG sahneler; sitede bunların sıkıştırılmış WebP hâlleri kullanılıyor
+little-paws-big-hearts/site/
+# Geçici üretim dosyaları
+tools/.tmp/
+.DS_Store
+.vercel
+tools/node_modules/
+tools/package-lock.json
+print/out/sticker-ham/
+film/out/onizleme/
+film/out/.*
+film/out/*.mp4

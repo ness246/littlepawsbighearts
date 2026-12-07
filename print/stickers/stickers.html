@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Sticker'lar</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Nunito:wght@800;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../print.css">
+<style>
+  /* Her .sticker şeffaf zeminde ayrı ayrı görüntülenir; beyaz kesim konturu tools/stickers.py ile eklenir */
+  html, body { background: transparent; }
+  body { padding: 10mm; display: flex; flex-wrap: wrap; gap: 14mm; align-items: flex-start; width: 360mm; }
+  .sticker { position: relative; flex: none; }
+  .disc { position: absolute; border-radius: 50%; border: 1.4mm solid var(--ink); }
+  .char { position: absolute; filter: drop-shadow(0 .8mm 0 rgba(0,0,0,.15)); }
+  .band { position: absolute; left: 50%; transform: translateX(-50%) rotate(-4deg); white-space: nowrap; border: 1.2mm solid var(--ink); border-radius: 4mm; padding: 1.3mm 4mm 1.6mm; font-family: var(--display); font-weight: 800; font-size: 5.2mm; line-height: 1.25; letter-spacing: -.1mm; box-shadow: 0 1mm 0 var(--ink); }
+
+  /* 1 Logo */
+  #s01-logo { width: 96mm; height: 64mm; }
+  #s01-logo .pill { position: absolute; left: 0; right: 0; bottom: 0; height: 30mm; background: var(--plum); border: 1.4mm solid var(--ink); border-radius: 15mm; display: flex; align-items: center; justify-content: center; gap: 2.5mm; color: var(--cream); font-family: var(--brand); font-weight: 800; font-size: 7.6mm; line-height: 1.14; text-align: left; padding: 0 8mm; }
+  #s01-logo .pill svg { flex: none; width: 10mm; height: 10mm; color: var(--rose); }
+  #s01-logo .row { position: absolute; left: 6mm; right: 6mm; top: 0; height: 40mm; display: flex; align-items: flex-end; justify-content: center; gap: 0; }
+  #s01-logo .row img { height: 100%; width: auto; margin: 0 -1.5mm; filter: drop-shadow(0 .8mm 0 rgba(0,0,0,.15)); }
+  #s01-logo .row img.small { height: 70%; }
+
+  /* 2–5 Karakterli daireler */
+  .round { width: 66mm; height: 74mm; }
+  .round .disc { left: 3mm; top: 10mm; width: 60mm; height: 60mm; }
+  .round .char { left: 50%; transform: translateX(-50%); bottom: 14mm; height: 58mm; }
+  .round .band { bottom: 3mm; }
+  #s02-bonbon .disc { background: #fcc7d1; } #s02-bonbon .band { background: #fff; color: var(--ink); }
+  #s03-pamuk .disc { background: #a6defb; } #s03-pamuk .band { background: var(--honey); color: var(--ink); font-size: 4.6mm; }
+  #s04-kiko .disc { background: #0a413a; } #s04-kiko .band { background: var(--cream); color: #0a413a; }
+  #s05-pip .disc { background: #fde778; } #s05-pip .band { background: var(--rose); color: #fff; }
+  #s05-pip .char { height: 50mm; bottom: 15mm; }
+  .sparkle { position: absolute; width: 5mm; height: 5mm; background: #fff; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+
+  /* 6 Pati Dostu mührü */
+  #s06-stamp { width: 62mm; height: 62mm; }
+  #s06-stamp svg { width: 100%; height: 100%; }
+
+  /* 7 Çantamda mama var */
+  #s07-mama { width: 84mm; height: 40mm; }
+  #s07-mama .tag { position: absolute; inset: 0; background: var(--cream); border: 1.4mm solid var(--ink); border-radius: 8mm; display: flex; align-items: center; gap: 4mm; padding: 0 6mm; box-shadow: inset 0 -2mm 0 #f1e2cd; }
+  #s07-mama .tag svg { flex: none; width: 24mm; height: 20mm; }
+  #s07-mama b { display: block; font-family: var(--display); font-weight: 800; font-size: 7.2mm; line-height: 1.16; }
+  #s07-mama span { font-family: var(--hand); font-weight: 700; font-size: 6mm; color: var(--rose); }
+
+  /* 8 Görmezden gelme */
+  #s08-112 { width: 76mm; height: 56mm; }
+  #s08-112 svg.shape { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  #s08-112 .txt { position: absolute; left: 0; right: 0; top: 0; height: 42mm; display: grid; place-items: center; text-align: center; padding: 2mm 6mm 0; }
+  #s08-112 b { display: block; font-family: var(--display); font-weight: 800; font-size: 8.6mm; line-height: 1.1; }
+  #s08-112 span { display: block; margin-top: 1.8mm; font-family: var(--body); font-weight: 900; font-size: 5mm; line-height: 1.3; }
+  #s08-112 span em { font-style: normal; background: var(--plum); color: var(--cream); border-radius: 2mm; padding: 0 1.6mm; }
+
+  /* 9 QR */
+  #s09-qr { width: 58mm; height: 82mm; }
+  #s09-qr .card { position: absolute; inset: 0; background: var(--plum); border: 1.4mm solid var(--ink); border-radius: 8mm; display: grid; justify-items: center; align-content: center; gap: 2.4mm; padding: 4.5mm; color: var(--cream); text-align: center; }
+  #s09-qr .q { width: 42mm; height: 42mm; background: #fff; border-radius: 3mm; padding: 0; }
+  #s09-qr .q img { width: 100%; height: 100%; display: block; }
+  #s09-qr b { font-family: var(--display); font-weight: 800; font-size: 5.4mm; line-height: 1.2; }
+  #s09-qr small { font-family: var(--brand); font-weight: 800; font-size: 3.1mm; line-height: 1.3; color: var(--honey); white-space: nowrap; }
+  #s09-qr .uni { display: block; margin-top: .4mm; font-family: var(--body); font-weight: 800; font-size: 2.9mm; line-height: 1.3; color: var(--cream); opacity: .85; white-space: nowrap; }
+  /* Vektör PDF modu: filtreli gölgeler PDF'e resim olarak gömülür, kapat */
+  .vec .char, .vec #s01-logo .row img { filter: none !important; }
+</style>
+</head>
+<body>
+
+<div class="sticker" id="s01-logo">
+  <div class="row">
+    <img src="../assets/char-bonbon-jump.png" alt="">
+    <img src="../assets/char-kiko-jump.png" alt="">
+    <img src="../assets/char-pamuk-jump.png" alt="">
+    <img class="small" src="../assets/char-pip-jump.png" alt="">
+  </div>
+  <div class="pill">
+    <svg viewBox="0 0 100 100"><g fill="currentColor"><ellipse cx="50" cy="66" rx="22" ry="18"/><ellipse cx="22" cy="42" rx="9" ry="12"/><ellipse cx="40" cy="26" rx="9" ry="12"/><ellipse cx="60" cy="26" rx="9" ry="12"/><ellipse cx="78" cy="42" rx="9" ry="12"/></g></svg>
+    <span>Küçük Patiler,<br>Kocaman Kalpler</span>
+  </div>
+</div>
+
+<div class="sticker round" id="s02-bonbon">
+  <div class="disc"></div>
+  <img class="char" src="../assets/char-bonbon-jump.png" alt="">
+  <div class="band">Satın alma, sahiplen!</div>
+</div>
+
+<div class="sticker round" id="s03-pamuk">
+  <div class="disc"></div>
+  <span class="sparkle" style="left:9mm;top:20mm"></span><span class="sparkle" style="right:10mm;top:26mm;transform:scale(.7)"></span>
+  <img class="char" src="../assets/char-pamuk-sit.png" alt="">
+  <div class="band">Bir kap su, kocaman bir iyilik</div>
+</div>
+
+<div class="sticker round" id="s04-kiko">
+  <div class="disc"></div>
+  <span class="sparkle" style="left:10mm;top:22mm;background:#fff6a8"></span><span class="sparkle" style="right:9mm;top:30mm;background:#fff6a8;transform:scale(.6)"></span>
+  <img class="char" src="../assets/char-kiko-sit.png" alt="">
+  <div class="band">Uzaktan izle, özgür bırak</div>
+</div>
+
+<div class="sticker round" id="s05-pip">
+  <div class="disc"></div>
+  <img class="char" src="../assets/char-pip-jump.png" alt="">
+  <div class="band">Minik dostlara nazik ol</div>
+</div>
+
+<div class="sticker" id="s06-stamp">
+  <svg viewBox="0 0 200 200">
+    <defs><path id="ring" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>
+    <circle cx="100" cy="100" r="96" fill="#e85d75" stroke="#2d2433" stroke-width="5"/>
+    <circle cx="100" cy="100" r="88" fill="none" stroke="#fff8ef" stroke-width="3"/>
+    <circle cx="100" cy="100" r="58" fill="#fff8ef" stroke="#2d2433" stroke-width="4"/>
+    <circle cx="100" cy="100" r="51" fill="none" stroke="#e85d75" stroke-width="2.5" stroke-dasharray="5 5"/>
+    <text font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#fff8ef"><textPath href="#ring" startOffset="0" textLength="455" lengthAdjust="spacing">PATİ DOSTU · KÜÇÜK PATİLER · KOCAMAN KALPLER ·</textPath></text>
+    <g transform="translate(70 62) scale(.6)" fill="#2d2433"><ellipse cx="50" cy="66" rx="22" ry="18"/><ellipse cx="22" cy="42" rx="9" ry="12"/><ellipse cx="40" cy="26" rx="9" ry="12"/><ellipse cx="60" cy="26" rx="9" ry="12"/><ellipse cx="78" cy="42" rx="9" ry="12"/></g>
+    <text x="100" y="135" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="15" fill="#e85d75">İAÜ · ELT</text>
+  </svg>
+</div>
+
+<div class="sticker" id="s07-mama">
+  <div class="tag">
+    <svg viewBox="0 0 120 100"><path d="M8 42 L112 42 L100 92 L20 92 Z" fill="#e85d75" stroke="#2d2433" stroke-width="6" stroke-linejoin="round"/><ellipse cx="60" cy="42" rx="52" ry="11" fill="#7a4b35" stroke="#2d2433" stroke-width="6"/><g fill="#c98a52" stroke="#2d2433" stroke-width="3"><circle cx="40" cy="36" r="8"/><circle cx="60" cy="31" r="8"/><circle cx="80" cy="36" r="8"/><circle cx="50" cy="42" r="7"/><circle cx="70" cy="42" r="7"/></g><g fill="#2d2433" transform="translate(88 4) scale(.24)"><ellipse cx="50" cy="66" rx="22" ry="18"/><ellipse cx="22" cy="42" rx="9" ry="12"/><ellipse cx="40" cy="26" rx="9" ry="12"/><ellipse cx="60" cy="26" rx="9" ry="12"/><ellipse cx="78" cy="42" rx="9" ry="12"/></g></svg>
+    <div><b>Çantamda<br>mama var!</b><span>sokak dostlarım için</span></div>
+  </div>
+</div>
+
+<div class="sticker" id="s08-112">
+  <!-- Balon ve ok tek bir yol: aralarında çizgi yok -->
+  <svg class="shape" viewBox="0 0 760 560" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M130 8 H630 A122 122 0 0 1 752 130 V300 A122 122 0 0 1 630 422 H290 L190 548 L196 422 H130 A122 122 0 0 1 8 300 V130 A122 122 0 0 1 130 8 Z"
+      fill="#f2c14e" stroke="#2d2433" stroke-width="14" stroke-linejoin="round"/>
+  </svg>
+  <div class="txt"><div><b>Görmezden gelme!</b><span>Şiddeti gör, <em>112</em>'yi ara</span></div></div>
+</div>
+
+<div class="sticker" id="s09-qr">
+  <div class="card">
+    <div class="q"><img src="../out/qr/qr-anasayfa-mor.svg" alt="QR kod"></div>
+    <b>Tara, öğren,<br>yardım et!</b>
+    <div><small>Küçük Patiler, Kocaman Kalpler</small><span class="uni">İAÜ İngilizce Öğretmenliği</span></div>
+  </div>
+</div>
+
+</body>
+</html>
